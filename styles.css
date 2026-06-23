@@ -1,0 +1,443 @@
+/* =============================================
+   PORTAFOLIO - Alan Joan Hernández Armenta
+   Paleta: Naranja ardiente + Rojo profundo
+   ============================================= */
+
+/* --- TOKENS --- */
+:root {
+  --naranja:       #F25C05;
+  --naranja-claro: #FF8C42;
+  --rojo:          #C0392B;
+  --rojo-oscuro:   #8B1A0E;
+  --oscuro:        #1A1010;
+  --gris-oscuro:   #2C1F1F;
+  --gris-medio:    #5A4040;
+  --blanco:        #FFFFFF;
+  --crema:         #FFF5F0;
+  --texto:         #2C1F1F;
+
+  --ff-display: 'Montserrat', sans-serif;
+  --ff-body:    'Open Sans', sans-serif;
+
+  --radius: 12px;
+  --sombra: 0 4px 24px rgba(194, 57, 43, 0.15);
+}
+
+/* --- RESET --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--texto);
+  background: var(--crema);
+  line-height: 1.7;
+}
+
+/* --- NAV --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--oscuro);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--blanco);
+  letter-spacing: -1px;
+}
+
+.logo-accent {
+  color: var(--naranja);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul a {
+  text-decoration: none;
+  color: #ccc;
+  font-family: var(--ff-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+nav ul a:hover {
+  color: var(--naranja-claro);
+}
+
+/* --- HERO --- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--oscuro) 60%);
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: var(--ff-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--naranja-claro);
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 1.05;
+  margin-bottom: 1.4rem;
+}
+
+.highlight {
+  color: var(--naranja);
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: #e0b0a0;
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  background: var(--naranja);
+  color: var(--blanco);
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background 0.2s, transform 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  background: var(--naranja-claro);
+  transform: translateY(-2px);
+}
+
+/* Forma decorativa fondo hero */
+.hero-shape {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,92,5,0.2) 0%, transparent 70%);
+  z-index: 1;
+}
+
+/* --- SECCIONES GENERALES --- */
+section {
+  padding: 6rem 2rem;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--ff-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--naranja);
+  margin-bottom: 0.5rem;
+}
+
+.section-label.light {
+  color: var(--naranja-claro);
+}
+
+h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--texto);
+  margin-bottom: 2.5rem;
+  line-height: 1.1;
+}
+
+h2.light {
+  color: var(--blanco);
+}
+
+/* --- SOBRE MÍ --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  color: var(--gris-oscuro);
+}
+
+.about-card {
+  background: linear-gradient(135deg, var(--naranja), var(--rojo));
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: var(--sombra);
+}
+
+.about-stat {
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--blanco);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+}
+
+/* --- SECCIÓN OSCURA --- */
+.dark-section {
+  background: var(--oscuro);
+}
+
+/* --- HABILIDADES --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--gris-oscuro);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  border-top: 3px solid var(--naranja);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(242, 92, 5, 0.25);
+}
+
+.skill-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--naranja);
+}
+
+.skill-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blanco);
+  margin-bottom: 0.5rem;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+  color: #b0908a;
+  line-height: 1.6;
+}
+
+/* --- PROYECTOS --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+.project-thumb {
+  height: 160px;
+}
+
+.thumb-1 {
+  background: linear-gradient(135deg, var(--naranja), var(--rojo));
+}
+
+.thumb-2 {
+  background: linear-gradient(135deg, var(--rojo), var(--rojo-oscuro));
+}
+
+.thumb-3 {
+  background: linear-gradient(135deg, var(--rojo-oscuro), var(--naranja));
+}
+
+.project-info {
+  padding: 1.5rem;
+}
+
+.project-info h3 {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 0.5rem;
+}
+
+.project-info p {
+  font-size: 0.9rem;
+  color: var(--gris-medio);
+  margin-bottom: 1rem;
+}
+
+.project-tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  background: var(--crema);
+  border: 1px solid var(--naranja);
+  color: var(--rojo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 99px;
+  margin-right: 0.4rem;
+  font-family: var(--ff-display);
+}
+
+/* --- CONTACTO --- */
+.contact-inner {
+  text-align: center;
+}
+
+.contact-sub {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+}
+
+.contact-sub.light {
+  color: #b0908a;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--crema);
+  font-size: 1rem;
+}
+
+.contact-icon {
+  font-size: 1.4rem;
+  color: var(--naranja);
+}
+
+/* --- FOOTER --- */
+footer {
+  background: var(--rojo-oscuro);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-family: var(--ff-display);
+  letter-spacing: 0.5px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero-sub {
+    margin: 0 auto 2.5rem;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
